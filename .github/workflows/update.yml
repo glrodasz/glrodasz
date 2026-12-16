@@ -15,8 +15,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # the default-branch ruleset only lets repository admins push to main,
-          # so push with the owner's PAT instead of GITHUB_TOKEN
-          token: ${{ secrets.ACCESS_TOKEN }}
+          # so push with an owner PAT (Contents: write on this repo) instead of GITHUB_TOKEN
+          token: ${{ secrets.PUSH_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
